@@ -7,49 +7,49 @@ Covers Workflows 4, 5, and 6: **Google Colab Compute Units**, **Google Flow (`gf
 
 ## 1. Workflow 4: Google Colab Compute Units (`google-colab-cli` v0.8.0+) / Colab 算力与 CLI
 
-- **Included Perks / 权益额度**: Google AI Ultra includes **2,500 Compute Units (CU)**; Google AI Pro includes **500 CU** (plus Pro/Ultra GPU access).
+- **Included Perks / 权益额度**: Google AI Ultra includes **2,500 Compute Units (CU)**; Google AI Pro includes **500 CU** (plus Pro/Ultra GPU access). / AI Ultra 含 **2,500 CU**，AI Pro 含 **500 CU**。
 - **Install / 安装**:
   ```bash
   uv tool install google-colab-cli
-  # or: pip install google-colab-cli
-  colab skill   # prints the full built-in colab-operator skill reference
+  # or / 或: pip install google-colab-cli
+  colab skill   # prints built-in colab-operator docs / 查看内置技能说明
   ```
 
 ### Authentication: OAuth2 vs. 4-Scope ADC / 认证方式：OAuth2 与四作用域 ADC
 `colab` (`v0.8.0+`) supports `--auth={oauth2,adc}` (placed **before** the subcommand; default is `oauth2`):
-- **OAuth2 (`--auth=oauth2`, interactive browser consent)**:
-  - Great for local desktop checks: `colab whoami` and `colab usage` check active account, scopes, compute-unit burn rate, and remaining CU balance.
-  - Caches token in the OS keyring (`keyring`). Requires a browser consent flow on first run (human step!).
-- **4-Scope ADC (`--auth=adc`, recommended for headless / agent runs)**:
-  - Re-mint Application Default Credentials with **all four required scopes**:
+`colab` 支持前置全局参数 `--auth={oauth2,adc}`（默认 `oauth2`）：
+- **OAuth2 (`--auth=oauth2`, interactive browser consent / 桌面交互授权)**:
+  - Useful for local desktop checks: `colab whoami` and `colab usage` inspect active account, scopes, burn rate, and remaining CU balance. Caches token in the OS keyring (`keyring`) and requires browser consent on first run (human step). / 适合本地桌面端查看账号、速率与余量；Token 存系统钥匙串，首次需浏览器授权。
+- **4-Scope ADC (`--auth=adc`, recommended for headless / agent runs / 无头与 Agent 推荐)**:
+  - Re-mint Application Default Credentials with **all four required scopes** (human login step): / 使用以下四个完整作用域生成 ADC：
     ```bash
     gcloud auth application-default login \
       --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
     ```
-  - **Why all 4 scopes**: `userinfo.email` is required by `colab.research.google.com` (missing it causes `401`), `colaboratory` unlocks Colab backend APIs, and `openid` + `cloud-platform` are required by `gcloud` itself.
-  - **Never confuse `colab auth` with CLI auth**: `colab auth -s <name>` injects *VM-side* credentials into a running kernel for GCS/BigQuery and is interactive/human-only. It does NOT fix CLI `401`/`403` errors!
+  - **Why all 4 scopes / 缺一不可的原因**: `userinfo.email` prevents `401` on `colab.research.google.com`, `colaboratory` unlocks Colab APIs, and `openid` + `cloud-platform` are required by `gcloud`.
+  - **Never confuse `colab auth` with CLI auth / 切勿混淆 `colab auth`**：`colab auth -s <name>` injects *VM-side* GCP creds into a kernel (interactive/human-only) and does NOT fix CLI `401`/`403` errors!
 
 ### GPU Burn Rates & Ephemeral Agent Execution / GPU 消耗速率与非阻塞执行规范
 | Accelerator / 加速卡 | Typical Burn Rate / 典型消耗速率 | Best Use Case / 适用场景 |
 |---|---|---|
-| **T4** | **~1.15 CU/h** | Lightweight inference, PyTorch smoke tests, fine-tuning small adapters |
-| **L4** | **~1.94 CU/h** | Medium vision/audio/LLM workloads (24 GB VRAM) |
-| **A100** | **~12 CU/h** | Heavy training/eval (burn through CU fast — monitor strictly!) |
+| **T4** | **~1.15 CU/h** | Lightweight inference, PyTorch smoke tests, small adapters / 轻量推理与测试 |
+| **L4** | **~1.94 CU/h** | Medium vision/audio/LLM workloads (24 GB VRAM) / 中等显存训练与推理 |
+| **A100** | **~12 CU/h** | Heavy training/eval (monitors strictly!) / 重型训练（消耗极快） |
 
-> Check exact live rates for your account anytime with `colab usage`.
+> Check exact live rates anytime with `colab usage`. / 随时运行 `colab usage` 核对实时扣费速率。
 
-**Golden Agent Pattern — Ephemeral `colab run` (Never Leave GPUs Idle!)**:
+**Golden Agent Pattern — Ephemeral `colab run` (Never Leave GPUs Idle!) / 黄金模式：阅后即焚 `colab run`**:
 ```bash
 # Provision T4 VM -> execute script.py -> stream stdout -> tear down VM automatically!
+# 自动申请 T4 -> 执行脚本 -> 返回输出 -> 结束后自动销毁释放，零闲置浪费！
 colab --auth=adc run --gpu T4 script.py
 ```
-- **Why `colab run`?** It allocates a fresh VM, runs `script.py` (with proper exit-code propagation and clean stderr `[colab]` / stdout separation), and **tears down the VM automatically** even if the script fails.
-- **FORBIDDEN in agents (TTY-blocking traps)**:
-  - NEVER run `colab repl`, bare `colab ssh` (without `-- CMD`), `colab auth`, or `colab drivemount` from an agent — they expect a TTY and hang (or leak a billable VM).
-- **Cleanup & Anti-Idle Check**:
+- **FORBIDDEN in agents (TTY-blocking traps) / Agent 严禁调用的阻塞命令**:
+  - NEVER run `colab repl`, bare `colab ssh` (without `-- CMD`), `colab auth`, or `colab drivemount` — they expect a TTY and hang (or leak a billable VM). / 严禁调用上述交互命令，会卡死并持续扣 CU。
+- **Cleanup & Anti-Idle Check / 清理与防挂机检查**:
   ```bash
-  colab --auth=adc sessions          # inspect active server assignments
-  colab --auth=adc stop -s <name>    # immediately stop any idle GPU VM
+  colab --auth=adc sessions          # inspect active VMs / 查看活跃会话
+  colab --auth=adc stop -s <name>    # stop idle GPU VM immediately / 立即停机释放
   ```
 
 ---
@@ -57,65 +57,64 @@ colab --auth=adc run --gpu T4 script.py
 ## 2. Workflow 5: Google Flow (25,000 CR/mo) — `gflow-cli` vs. Browser Automation
 
 Google AI Ultra includes **25,000 monthly AI Credits** for **Google Flow** (`https://flow.google.com/`, Veo video & Imagen image generation).
+Google AI Ultra 每月赠送 **25,000 AI 积分** 用于 **Google Flow**（Veo 视频与 Imagen 图像生成）。
 
 ### Install `gflow-cli` (`v0.106.0+`) / 安装 `gflow-cli`
 ```bash
 uv tool install gflow-cli
-# Exposes 3 CLI aliases: gflow, flow, gflow-cli
+# Exposes 3 aliases / 提供三个命令别名: gflow, flow, gflow-cli
 gflow --version
-gflow doctor        # read-only health check (catalog, db, environment, credits)
-gflow credits list  # read Flow credit balances without spending credits
+gflow doctor        # read-only health check / 只读环境与直连体检
+gflow credits list  # read Flow credit balances without spending / 查询积分余额（零消耗）
 ```
 
 ### Critical Decision Matrix: `gflow-cli` vs. Built-in Browser Subagent / 何时用 `gflow-cli` vs 浏览器自动化
 
-| Environment / 环境 | Recommended Path / 推荐方式 | Why / 原因 |
+| Environment / 运行环境 | Recommended Path / 推荐方案 | Why / 原因 |
 |---|---|---|
-| **Local desktop with system Google Chrome installed** (typical **Claude Code** / **Codex CLI** macOS/Linux host) | **`gflow-cli`** (`gflow auth login`, `gflow credits`, `gflow video`, `gflow image`) — or **Playwright / Chrome MCP** | `gflow-cli` relies on local Chrome/CDP sessions (`gflow auth login` / `gflow auth renew`) for auth and browser-backed reads/actions. |
-| **Antigravity (`agy`) headless / no-system-Chrome environments** | **Antigravity built-in `browser` subagent** (`Model: "flash"`) — **NEVER** call `gflow-cli` | When system Chrome is intentionally omitted, `gflow-cli` auth/browser fallback fails. The built-in `browser` subagent works natively with zero system Chrome and 1× quota! |
-| **CAPTCHA / "Unusual activity" / Login challenge** | **STOP and hand over to human** in visible browser | Never attempt to bypass CAPTCHAs or anti-bot gates in any tool or agent. |
+| **Local desktop with system Google Chrome installed** (typical **Claude Code** / **Codex CLI** host) | **`gflow-cli`** (`gflow auth login`, `gflow credits`, `gflow video`, `gflow image`) — or **Playwright / Chrome MCP** | `gflow-cli` relies on local Chrome/CDP sessions (`gflow auth login` / `gflow auth renew`) for auth and browser-backed fallback. / `gflow-cli` 依赖本地系统 Chrome 完成登录与浏览器回退。 |
+| **Antigravity (`agy`) headless / no-system-Chrome environments** | **Antigravity built-in `browser` subagent** (`Model: "flash"`) — **NEVER** call `gflow-cli` | Without system Chrome, `gflow-cli` browser auth/fallback fails. Built-in `browser` subagent runs natively at 1× quota! / 无系统 Chrome 时调用 `gflow-cli` 会失败，应走内置 `browser` 子代理。 |
+| **CAPTCHA / "Unusual activity" / Login challenge** | **STOP and hand over to human** in visible browser / **立即停机交由用户手动处理** | Never attempt to bypass CAPTCHAs or anti-bot gates. / 严禁尝试任何绕过验证码操作。 |
 
 ### Antigravity Built-in `browser` Subagent Staging Rule / Antigravity 浏览器子代理传图规范
 The Antigravity `browser` subagent is sandboxed and **cannot** read arbitrary workspace paths directly:
-1. Copy reference start/end frames into `<Artifact Directory Path>/browser_sandbox/uploads/<single-segment-filename>` (no subdirectories inside `uploads/`).
-2. Pass only the bare `<single-segment-filename>` in the `browser` subagent prompt so it can upload via `setInputFiles` / `fileChooser.setFiles`.
-3. Reuse the same `browser` subagent via `send_message` for follow-up shots instead of spawning extra sessions.
+Antigravity 内置 `browser` 子代理处于沙箱中，无法直接读取任意工作区路径：
+1. Copy reference start/end frames into `<Artifact Directory Path>/browser_sandbox/uploads/<single-segment-filename>` (single filename segment, no nested subdirectories). / 先把首尾帧图片复制到该上传目录（单层文件名，不可套子目录）。
+2. Pass only the bare `<single-segment-filename>` in the `browser` subagent prompt for `setInputFiles` / `fileChooser.setFiles`. / 仅在提示词中传入纯文件名。
+3. Reuse the same `browser` subagent via `send_message` for follow-up shots. / 后续镜头通过 `send_message` 复用同一子代理会话。
 
 ### Flow Cost & Content-Policy Guardrails / 积分保护与提示词合规护栏
-1. **Disable `AI Credit Overages` (CRITICAL)**:
-   - In **Antigravity Settings**, set **`AI Credit Overages`** to **`Never`**. Otherwise, heavy coding sessions can silently consume your 25,000/mo Flow video credits!
-   - 在 Antigravity 设置中务必将 **`AI Credit Overages`** 设为 **`Never`**，防止写代码额度超限后静默消耗 Flow 视频积分！
-2. **Keep `outputs = 1`**: Never generate 2–4 variants per prompt unless the user explicitly asks for multiple takes.
-3. **Policy-safe prompting**: Avoid words that trigger false-positive safety blocks (`child`, `young teen`, `kid`, `trapped`, `blood`, distressing peril). Describe stylized characters neutrally by silhouette, wardrobe, lighting, motion, and camera framing (`[Style] + [Subject/Wardrobe] + [Action/Physics] + [Camera] + [Lighting] + [Audio]`).
-4. **Pacing**: Wait 2–3 seconds between multi-shot submissions to avoid anti-bot triggers.
+1. **Disable `AI Credit Overages` (CRITICAL)**: Set **`AI Credit Overages` -> `Never`** in Antigravity settings so coding sessions never silently drain your 25,000/mo Flow video credits! / 在 Antigravity 设置中务必将 **`AI Credit Overages`** 设为 **`Never`**，防止写代码超额时静默扣光 Flow 视频积分！
+2. **Keep `outputs = 1`**: Never burn 2–4 takes unless explicitly asked. / 默认单次输出 `outputs = 1`。
+3. **Policy-safe prompting**: Avoid trigger words (`child`, `young teen`, `kid`, `trapped`, `blood`, distressing peril); structure neutrally (`[Style] + [Subject/Wardrobe] + [Action/Physics] + [Camera] + [Lighting] + [Audio]`) and wait 2–3s between submissions. / 规避敏感触发词，连续提交间隔 2–3 秒。
 
 ---
 
 ## 3. Workflow 6: AI Studio, `gemini-api` CLI (`v0.5.0`), PAL MCP & Agy Bar
 
-### A. AI Studio Free Tier & `gemini-api` CLI (`v0.5.0`)
-- Obtain a free-tier or billing-linked key at `https://aistudio.google.com/apikey`.
-- Never hardcode keys or read/commit `.env*` files. Pass via environment variable or interactive `gemini-api configure`:
+### A. AI Studio Free Tier & `gemini-api` CLI (`v0.5.0`) / AI Studio 免费层与 `gemini-api` CLI
+- Obtain a key at `https://aistudio.google.com/apikey`. Never hardcode keys or read/commit `.env*` files. / 从 AI Studio 获取 Key，严禁硬编码或提交 `.env*`。
+- **Auth note for agents**: `gemini-api configure` is **human-interactive** (prompts in terminal). Agents should rely on an already-configured host `GEMINI_API_KEY` environment variable or MCP env config, and test safely with `--dry-run`:
+  `gemini-api configure` 为**人工交互式向导**；Agent 应直接通过环境中的 `GEMINI_API_KEY` 或 MCP 配置调用，并使用 `--dry-run` 预演：
   ```bash
-  export GEMINI_API_KEY="<your-key>"   # or run: gemini-api configure
-  gemini-api models                    # offline curated model catalog (no spend)
+  export GEMINI_API_KEY="<your-key>"   # human sets on host; agents never read .env*
+  gemini-api models                    # offline curated catalog (zero spend / 零费用)
   gemini-api generate --dry-run -m gemini-4-hydrogen "Hello"
   gemini-api generate --output-format json --usage -m gemini-4-neon "Summarize..."
   ```
-- Remember the **Nov 16, 2026 rule**: if using a Cloud Billing-linked key for `gemini-4-neon` / `gemini-4-carbon`, ensure the billing account holds **`$100/$40/$10` Monthly Gen AI & Cloud Credits** (NOT only the `$300` Free Trial Welcome Credit).
+- Remember the **Nov 16, 2026 rule**: billing-linked keys for `gemini-4-neon` / `gemini-4-carbon` require **`$100/$40/$10` Monthly Gen AI & Cloud Credits** (NOT `$300`-only Free Trial). / 付费模型必须绑定含 `$100/$40/$10` 全能赠金的结算账号。
 
-### B. PAL MCP (`pal-mcp-server`) & `mcp>=1.0.0,<2.0.0` Constraint
-- `pal-mcp-server` bridges Gemini / OpenAI / custom models into **Claude Code**, **Codex CLI**, and **Antigravity** via MCP.
-- **Dependency Gotcha (`mcp>=1.0.0,<2.0.0`)**:
-  - `pal-mcp-server` requires `mcp>=1.0.0` and breaks if an environment upgrades the `mcp` Python SDK to `2.x`. Pin **`mcp>=1.0.0,<2.0.0`** when installing or troubleshooting in isolated `uv` environments:
-    ```bash
-    uv tool install --with "mcp>=1.0.0,<2.0.0" pal-mcp-server
-    ```
-  - Configure `GEMINI_API_KEY` through your agent's secure MCP env config (never commit real keys or `.env*` files).
+### B. PAL MCP (`pal-mcp-server`) & `mcp>=1.0.0,<2.0.0` Constraint / PAL MCP 依赖约束
+- `pal-mcp-server` bridges Gemini / OpenAI / custom models into **Claude Code**, **Codex CLI**, and **Antigravity**.
+- **Dependency Gotcha (`mcp>=1.0.0,<2.0.0`)**: Pin **`mcp>=1.0.0,<2.0.0`** when installing or troubleshooting in isolated `uv` environments so a `mcp` 2.x upgrade does not break `pal-mcp-server`:
+  安装或排查 `pal-mcp-server` 时务必锁定 **`mcp>=1.0.0,<2.0.0`**，避免 `mcp 2.x` 破坏兼容性：
+  ```bash
+  uv tool install --with "mcp>=1.0.0,<2.0.0" pal-mcp-server
+  ```
 
-### C. Agy Bar (`https://github.com/ffreedomfree/agy-bar`)
-- Native macOS 14+ Menu Bar app (~2.7 MB, zero third-party deps) built to monitor all of these perks in one glance:
+### C. Agy Bar (`https://github.com/ffreedomfree/agy-bar`) / 配套 macOS 菜单栏监控
+- Native macOS 14+ Menu Bar app (~2.7 MB, zero third-party deps) monitoring: / 原生 macOS 菜单栏看板实时监测：
   - Antigravity live weekly quotas (`agy -p "/usage" --output-format json`)
   - Multi-currency GCP `$300` / `$100` credits (`$`, `€`, `£`, `¥`, `HK$`, `NT$`) with `2026-11-16` **`VPS ✅/❌` and `API ✅/❌`** policy badges & pre-discount runway
   - Colab CU balance + active GPU anti-idle warnings (`colab whoami && colab usage`)
-  - Google Flow credit tracking via headless CDP multi-account sync
+  - Google Flow credit balances via headless CDP multi-account sync

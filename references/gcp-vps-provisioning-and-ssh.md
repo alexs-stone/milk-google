@@ -7,24 +7,22 @@ Always configure your **$50/mo pre-discount Budget Alert** **before** creating a
 
 ## 1. Step Zero: $50/mo Pre-Discount Budget Alert / 第一步：$50/月 折前预算告警
 
-Why pre-discount? Because credits make your **Net** invoice `$0.00`. If you do not uncheck **Discounts** and **Promotions and other savings**, a runaway VM or API loop will silently burn all your `$300` or `$100` credits before an alert ever fires.
-为什么要选「折前」？因为赠金抵扣后净账单为 `$0.00`。如果不取消勾选折扣与促销抵扣，异常流量或高配实例会悄悄烧光赠金而不会触发告警。
+- **English**: Credits make your **Net** invoice `$0.00`. Unless you uncheck **Discounts** and **Promotions and other savings**, runaway egress or an oversized VM will drain your `$300` or `$100` credits silently without triggering alerts.
+- **简体中文**：赠金抵扣后净账单为 `$0.00`。如果不取消勾选折扣与促销抵扣，异常流量或高配实例会悄悄烧光赠金而不会触发任何提醒。
 
 ### Option A: GCP Console UI / 控制台界面步骤
-1. Open **Google Cloud Console -> Billing -> Budgets & alerts** for billing account `01XXXX-XXXXXX-XXXXXX`.
-2. Click **Create budget**.
-3. **Name**: `monthly-50-pre-discount-guardrail` (Scope: All projects & All services).
-4. **Amount**: Target type = **Specified amount**, Monthly target = **`50`** (USD, or local currency equivalent such as `EUR 45` if your billing profile is in EUR).
-5. **Credits / Savings (CRITICAL)**:
-   - Under **Credits** (or **Include credits in cost**), **UNCHECK** both:
-     - **Discounts** (折扣)
-     - **Promotions and other savings** (促销及其他优惠/赠金)
-   - This forces the budget to track **gross / pre-discount** spend!
-6. **Actions / Thresholds**: Set alerts at **50%** (`$25`), **90%** (`$45`), and **100%** (`$50`) of **Actual** (and optionally Forecasted) spend, emailing billing admins (`your-name@gmail.com`).
-7. Click **Finish**.
+1. Open **Google Cloud Console -> Billing -> Budgets & alerts** (`结算 -> 预算和提醒`) for billing account `01XXXX-XXXXXX-XXXXXX`, and click **Create budget（创建预算）**.
+2. **Name / 名称**: `monthly-50-pre-discount-guardrail` (Scope / 范围: All projects & All services / 所有项目与服务).
+3. **Amount / 金额**: Target type = **Specified amount（指定金额）**, Monthly target = **`50`** (USD, or local currency equivalent such as `EUR 45` / 欧元等值).
+4. **Credits / Savings (CRITICAL / 关键设置)**:
+   - Under **Credits / 抵扣项目**, **UNCHECK（取消勾选）** both:
+     - **Discounts**（折扣）
+     - **Promotions and other savings**（促销及其他优惠/赠金）
+   - This forces tracking on **gross / pre-discount（折前毛消费）** spend!
+5. **Thresholds / 告警阈值**: Set alerts at **50%** (`$25`), **90%** (`$45`), and **100%** (`$50`) of **Actual** spend, notifying billing admins (`your-name@gmail.com`), then click **Finish（完成）**.
 
 ### Option B: Non-Interactive `gcloud` CLI / 非交互 CLI 命令
-> Requires `gcloud` authenticated with billing admin permissions (`roles/billing.admin`). Confirm with user before running.
+> Requires `gcloud` authenticated with `roles/billing.admin`. Confirm with the user before running. / 需要结算管理员权限，执行前先请用户确认。
 ```bash
 gcloud billing budgets create \
   --billing-account="01XXXX-XXXXXX-XXXXXX" \
@@ -41,48 +39,44 @@ gcloud billing budgets create \
 
 ## 2. Choose Your VPS Tier / 选择 VPS 规格
 
-| Spec / 规格 | Option A: Credit-Covered Tokyo `e2-medium` (Recommended for Asia / 亚洲低延迟推荐) | Option B: US Always Free `e2-micro` (Zero-Credit Forever / 永久免费) |
+| Spec / 规格 | Option A: Credit-Covered Tokyo `e2-medium` (Asia Low-Latency / 亚洲低延迟推荐) | Option B: US Always Free `e2-micro` (Zero-Credit Forever / 永久免费) |
 |---|---|---|
-| **Zone / Region** | `asia-northeast1-a` (Tokyo / 东京) | `us-west1-b` / `us-central1-a` / `us-east1-b` (ONLY these 3 US regions!) |
+| **Zone / Region** | `asia-northeast1-a` (Tokyo / 东京) | `us-west1-b` / `us-central1-a` / `us-east1-b` (ONLY these 3 US regions! / 仅限美西/美中/美东三区) |
 | **Machine Type** | `e2-medium` (**2 vCPU, 4 GB RAM**) | `e2-micro` (2 shared vCPU, 1 GB RAM) |
 | **OS Image** | Ubuntu 24.04 LTS (`ubuntu-2404-lts-amd64`) | Ubuntu 24.04 LTS (`ubuntu-2404-lts-amd64`) |
 | **Boot Disk** | **30 GB Standard persistent disk (`pd-standard`)** | **30 GB Standard persistent disk (`pd-standard`)** |
-| **Network Tier** | **Standard** (**200 GB/mo free egress** in region vs costly Premium) | **Standard** (Always Free egress cap applies to eligible US regions) |
-| **Ops Agent** | **OFF** (saves RAM & Cloud Logging/Monitoring ingest cost) | **OFF** |
+| **Network Tier** | **Standard** (**200 GB/mo free egress** vs costly Premium / 标准层级含每月 200 GB 免费出站) | **Standard** (Always Free egress cap applies / 标准网络层) |
+| **Ops Agent** | **OFF** (saves RAM & Monitoring/Logging ingest cost / 关闭以省内存和日志费) | **OFF** |
 | **Firewall** | Allow **HTTP (80)** + **HTTPS (443)** + SSH (22) | Allow **HTTP (80)** + **HTTPS (443)** + SSH (22) |
-| **Monthly Cost** | **~$32.94/mo** (cleanly covered by `$300` trial or `$100/mo` credits) | **$0/mo** within Always Free limits |
+| **Monthly Cost** | **~$32.94/mo** (cleanly covered by `$300` trial or `$100/mo` credits / 赠金全额覆盖) | **$0/mo** within Always Free limits / 免费额度内零费用 |
 
 > **Cost Pitfalls to Avoid / 避坑提醒**:
-> - Leaving **Network Service Tier = Premium** charges high per-GB egress from byte 1; always select **Standard** (`--network-tier=STANDARD`) to get **200 GB/mo free egress**!
-> - Leaving default **Balanced persistent disk (`pd-balanced`)** costs more than **`pd-standard`** and is **NOT** Always Free eligible on `e2-micro`.
-> - Checking **"Install Ops Agent"** adds memory pressure and billable Cloud Monitoring/Logging ingestion. Keep **Ops Agent OFF**.
+> - Leaving **Network Service Tier = Premium** bills high per-GB egress from byte 1; always select **Standard** (`--network-tier=STANDARD`) for **200 GB/mo free egress**. / 默认高级网络（Premium）无 200 GB 免费出站，务必改为 **Standard**。
+> - Leaving default **Balanced persistent disk (`pd-balanced`)** costs more and breaks Always Free eligibility on `e2-micro`; always pick **`pd-standard` (30 GB)**. / 务必把磁盘改为 **`pd-standard`**。
+> - Keep **Ops Agent OFF** to avoid Cloud Monitoring/Logging ingestion fees and RAM overhead. / 取消勾选安装 Ops Agent。
 
 ---
 
 ## 3. Provisioning the VPS (Console UI + `gcloud` CLI) / 创建 VPS
 
 ### Console UI Walkthrough / 控制台界面创建步骤
-1. Go to **Compute Engine -> VM instances -> Create instance** in project `my-gcp-project`.
-2. **Name**: `vps-tokyo-e2m` (or `vps-us-free`).
-3. **Region & Zone**:
-   - Tokyo `e2-medium`: Region `asia-northeast1` (Tokyo), Zone `asia-northeast1-a`.
-   - US Always Free `e2-micro`: Region `us-west1` (Oregon) / `us-central1` (Iowa) / `us-east1` (South Carolina).
-4. **Machine configuration**: Series **E2**, Machine type **`e2-medium`** (or **`e2-micro`**).
-5. **OS and storage**: Click **Change** -> OS: **Ubuntu**, Version: **Ubuntu 24.04 LTS (x86/64)** -> Boot disk type: **Standard persistent disk** (`pd-standard`) -> Size: **30 GB**.
-6. **Observability**: Ensure **Install Ops Agent for Monitoring and Logging** is **UNCHECKED (OFF)**.
-7. **Firewall**: Check **Allow HTTP traffic** and **Allow HTTPS traffic**.
-8. **Networking -> Network interfaces -> External IPv4 / Network Service Tier**: Expand network interface settings and switch **Network Service Tier** from `Premium` to **Standard**.
-9. **Security -> Manage Access**: Paste your SSH public key (see Section 4 below) before clicking **Create**.
+1. Go to **Compute Engine -> VM instances -> Create instance** in project `my-gcp-project`. / 进入 **Compute Engine -> 虚拟机实例 -> 创建实例**。
+2. **Name / 名称**: `vps-tokyo-e2m` (or `vps-us-free`).
+3. **Region & Zone / 区域与可用区**: `asia-northeast1` (`asia-northeast1-a`) for Tokyo `e2-medium`, OR `us-west1`/`us-central1`/`us-east1` for Always Free `e2-micro`.
+4. **Machine configuration / 机器配置**: Series **E2**, Machine type **`e2-medium`** (or **`e2-micro`**).
+5. **OS and storage / 操作系统和存储**: Click **Change** -> **Ubuntu 24.04 LTS (x86/64)** -> Boot disk type: **Standard persistent disk (`pd-standard`)** -> Size: **30 GB**.
+6. **Observability / 可观测性**: Uncheck **Install Ops Agent for Monitoring and Logging** (**OFF**). / 取消勾选安装 Ops Agent。
+7. **Firewall / 防火墙**: Check **Allow HTTP traffic** and **Allow HTTPS traffic**. / 勾选允许 HTTP 与 HTTPS 流量。
+8. **Networking / 网络接口**: Switch **Network Service Tier（网络服务层级）** from `Premium` to **Standard**.
+9. **Security -> Manage Access / 安全与访问**: Paste your SSH public key (`ubuntu:ssh-ed25519 AAAA...`) before clicking **Create（创建）**.
 
 ### Non-Interactive `gcloud` CLI Commands / 非交互 `gcloud` CLI 命令
-> All commands below use `--quiet` so agents never hang on confirmation prompts. Verify active project first with `gcloud config get-value project`.
+> All commands use `--quiet` so agents never hang on prompts. / 所有命令均带 `--quiet`，防止 Agent 交互阻塞。
 
-**Create Tokyo `e2-medium` (~$32.94/mo credit-covered):**
+**Create Tokyo `e2-medium` (~$32.94/mo credit-covered / 东京 `e2-medium`):**
 ```bash
-# Ensure HTTP/HTTPS firewall rules exist (idempotent check first)
 gcloud compute firewall-rules list --project="my-gcp-project" --filter="name:(default-allow-http OR default-allow-https)"
 
-# Provision Tokyo e2-medium with pd-standard 30GB, Standard network tier, Ops Agent OFF
 gcloud compute instances create "vps-tokyo-e2m" \
   --project="my-gcp-project" \
   --zone="asia-northeast1-a" \
@@ -97,7 +91,7 @@ gcloud compute instances create "vps-tokyo-e2m" \
   --quiet
 ```
 
-**Create US Always Free `e2-micro` ($0/mo within free limits):**
+**Create US Always Free `e2-micro` ($0/mo within free limits / 美国永久免费 `e2-micro`):**
 ```bash
 gcloud compute instances create "vps-us-free" \
   --project="my-gcp-project" \
@@ -113,7 +107,7 @@ gcloud compute instances create "vps-us-free" \
   --quiet
 ```
 
-Retrieve the external IP after creation (dummy output example: `203.0.113.10`):
+Get the external IP (dummy output example: `203.0.113.10`) / 获取公网 IP：
 ```bash
 gcloud compute instances describe "vps-tokyo-e2m" \
   --project="my-gcp-project" \
@@ -125,25 +119,23 @@ gcloud compute instances describe "vps-tokyo-e2m" \
 
 ## 4. Passwordless SSH Setup & Verification / 免密 SSH 配置与验证
 
-### Step 1: Generate an Ed25519 Key Only If Missing / 仅在缺失时生成 Ed25519 密钥
-Never overwrite an existing `~/.ssh/id_ed25519`! Use `-N ""` to avoid interactive passphrase prompts in agent shells.
+### Step 1: Ensure `~/.ssh` Exists & Generate `id_ed25519` Only If Missing / 确保目录存在并按需生成密钥
+Ensure `$HOME/.ssh` exists **before** `ssh-keygen`, never overwrite existing keys, and pass `-N ""` to avoid passphrase TTY prompts. / 先创建 `~/.ssh` 再生成密钥；已有密钥绝不覆盖，使用 `-N ""` 避免交互卡死。
 ```bash
+mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
 if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
   ssh-keygen -t ed25519 -N "" -C "your-name@gmail.com" -f "$HOME/.ssh/id_ed25519"
 fi
-chmod 700 "$HOME/.ssh"
 chmod 600 "$HOME/.ssh/id_ed25519"
 chmod 644 "$HOME/.ssh/id_ed25519.pub"
 ```
 
-### Step 2: Inject Public Key into Compute Engine Metadata Safely / 安全注入公钥到实例或项目元数据
-Format required by Compute Engine `ssh-keys` metadata: `<linux_username>:<public_key_line>`.
-**Warning**: `add-metadata --metadata=ssh-keys=...` **overwrites** existing `ssh-keys` if you do not merge them first! Always read existing keys and append, or set on the dedicated instance first.
+### Step 2: Inject Public Key Safely into Compute Engine Metadata / 无损注入公钥到实例元数据
+Compute Engine `ssh-keys` format: `<linux_username>:<public_key_line>`. Read existing keys first so you **append** instead of overwriting! / 先读取已有 `ssh-keys` 再追加写入，防止覆盖原有公钥。
 ```bash
 PUB_KEY="$(cat "$HOME/.ssh/id_ed25519.pub")"
 SSH_USER="ubuntu"
 
-# Read existing instance ssh-keys safely (empty if none), append new key, write via temp file
 TMP_KEYS="$(mktemp)"
 EXISTING_KEYS="$(gcloud compute instances describe "vps-tokyo-e2m" \
   --project="my-gcp-project" \
@@ -163,10 +155,10 @@ gcloud compute instances add-metadata "vps-tokyo-e2m" \
 
 rm -f "$TMP_KEYS"
 ```
-> Console UI alternative: **Compute Engine -> VM instances -> vps-tokyo-e2m -> Edit -> SSH Keys -> Add item** and paste `ubuntu:ssh-ed25519 AAAA... your-name@gmail.com` (or add under **Compute Engine -> Metadata -> SSH Keys** for project-wide access).
+> Console UI alternative / 控制台方式: **Compute Engine -> VM instances -> vps-tokyo-e2m -> Edit -> SSH Keys -> Add item**，填入 `ubuntu:ssh-ed25519 AAAA... your-name@gmail.com`。
 
 ### Step 3: Add `Host` Alias to `~/.ssh/config` / 添加 `~/.ssh/config` 主机别名
-Replace `203.0.113.10` with your instance's real external IP (`natIP`). Only append if the alias does not already exist:
+Replace `203.0.113.10` with your instance's real external IP (`natIP`). Including `StrictHostKeyChecking accept-new` ensures first-boot non-interactive connections record the new host key cleanly without a TTY prompt. / 将 `203.0.113.10` 替换为真实公网 IP；`StrictHostKeyChecking accept-new` 可避免新机器首次连接因确认指纹而报错。
 ```bash
 if ! grep -q "^Host gcp-tokyo$" "$HOME/.ssh/config" 2>/dev/null; then
   cat >> "$HOME/.ssh/config" <<'EOF'
@@ -176,6 +168,7 @@ Host gcp-tokyo
   User ubuntu
   IdentityFile ~/.ssh/id_ed25519
   IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
   ServerAliveInterval 60
   ServerAliveCountMax 3
 EOF
@@ -184,8 +177,9 @@ fi
 ```
 
 ### Step 4: Verify Non-Interactive Passwordless Login / 非交互验证免密登录
-Use `BatchMode=yes` so SSH fails fast instead of hanging on a password prompt:
+Pass both `-o BatchMode=yes` and `-o StrictHostKeyChecking=accept-new` so brand-new VMs succeed non-interactively on the very first run while still failing fast if auth fails:
+同时传入 `-o BatchMode=yes` 与 `-o StrictHostKeyChecking=accept-new`，确保首次连接新 VM 无需人工输入 `yes` 且认证失败能立即返回错误：
 ```bash
-ssh -o BatchMode=yes -o ConnectTimeout=10 gcp-tokyo "uname -a && free -h && df -h /"
+ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 gcp-tokyo "uname -a && free -h && df -h /"
 ```
-Expected result: prints Linux kernel info, ~4 GB RAM (`3.8Gi`), and ~30 GB root disk with zero password prompt!
+Expected result / 预期输出: prints Linux kernel info, ~4 GB RAM, and ~30 GB root disk with zero password or host-key prompt! / 无密码与指纹提示，直接返回系统、内存与磁盘信息。

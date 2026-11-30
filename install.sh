@@ -100,7 +100,7 @@ install_to_dest() {
     if [ "$USE_SYMLINK" -eq 1 ]; then
       echo "[dry-run] mkdir -p \"$parent\" && rm -rf \"$dest\" && ln -s \"$SCRIPT_DIR\" \"$dest\""
     else
-      echo "[dry-run] mkdir -p \"$dest/references\" && cp \"$SCRIPT_DIR/SKILL.md\" \"$dest/SKILL.md\" && cp -R \"$SCRIPT_DIR/references/.\" \"$dest/references/\""
+      echo "[dry-run] mkdir -p \"$dest/references\" && cp \"$SCRIPT_DIR/SKILL.md\" \"$dest/SKILL.md\" && cp \"$SCRIPT_DIR/LICENSE\" \"$dest/LICENSE\" && cp -R \"$SCRIPT_DIR/references/.\" \"$dest/references/\""
     fi
     return 0
   fi
