@@ -92,8 +92,19 @@ Antigravity 内置 `browser` 子代理处于沙箱中，无法直接读取任意
 
 ## 3. Workflow 6: AI Studio, `gemini-api` CLI (`v0.5.0`), PAL MCP & Agy Bar
 
-### A. AI Studio Free Tier & `gemini-api` CLI (`v0.5.0`) / AI Studio 免费层与 `gemini-api` CLI
-- Obtain a key at `https://aistudio.google.com/apikey`. Never hardcode keys or read/commit `.env*` files. / 从 AI Studio 获取 Key，严禁硬编码或提交 `.env*`。
+### A. AI Studio Free Tier Quotas (2026 Verified) & `gemini-api` CLI (`v0.5.0`) / AI Studio 免费层实测配额与 `gemini-api` CLI
+- **Isolation Rule / 物理防反撸隔离原则**: Always create a dedicated GCP project **with NO billing account attached** at `https://aistudio.google.com/apikey` for Free Tier keys so calls can never spill onto a credit card. Quotas apply **per GCP project** (multiple keys in one project share the pool) and reset daily at **midnight Pacific Time**. Note that Free Tier inputs/outputs may be used by Google for product improvement (use Paid Tier for confidential code/data). / 务必在 AI Studio 新建**不绑结算卡的独立项目**获取免费 Key（按项目计池，太平洋时间每日午夜重置；注意免费层输入默认可能用于改进产品，敏感数据请走月度赠金付费层）。
+
+| Model Family / 模型系列 | Free Tier RPM | Free Tier TPM | Free Tier RPD (Daily / 每日请求上限) | Notes / 适用场景 |
+|---|---|---|---|---|
+| **`gemini-4-hydrogen`**, **`gemini-3.8-flash`** (`3.6` / `3` / `2.5 Flash`) | **5 RPM** | **250K TPM** | **20 RPD** | Default CLI / high-quality low-frequency queries / 日常高质轻量调用 |
+| **`gemini-3.5-flash-lite`**, **`gemini-3.1-flash-lite`** | **15 RPM** | **250K TPM** | **500 RPD** | Best free workhorse for cron bots, RSS & earnings extraction / 定时脚本与摘要首选 |
+| **`gemma-4-26b`**, **`gemma-4-31b`** | **30 RPM** | **16K TPM** | **14,400 RPD** | High-volume batch classification & text cleaning / 高频分类与清洗大水喉 |
+| **`gemini-embedding-1` / `2`** | **100 RPM** | **30K TPM** | **1,000 RPD** | Zero-cost personal RAG & vector indexing / 个人 RAG 向量库 |
+| **`gemini-3.8-live`** (Multimodal Live API) | **Unlimited** | **65K TPM** | **Unlimited** | Real-time bidirectional voice/video (`2.5 Native Audio`: `1M TPM`) |
+| **`gemini-decision-1`** / **`flash-tts`** / **`3.5-transcribe`** | `200` / `3` / `3` RPM | `50K` / `10K` / `10K` | **`10,000` / `10` / `25` RPD** | Calibrated decisions, speech synthesis & transcription |
+| **`gemini-4-carbon`**, **`gemini-4-neon`**, **`gemini-4-argon`**, **`3.1 / 2.5 Pro`**, **`Omni 1.2`**, **`Genie 4`**, **`Nano Banana`**, **`Gemini 3+ Search/Maps Grounding`** | **0** | **0** | **0 (Paid Only)** | Must route to billing-linked project backed by **`$100/$40/$10` Monthly Credits** / 免费层为 0，必须走月赠金项目 |
+
 - **Auth note for agents**: `gemini-api configure` is **human-interactive** (prompts in terminal). Agents should rely on an already-configured host `GEMINI_API_KEY` environment variable or MCP env config, and test safely with `--dry-run`:
   `gemini-api configure` 为**人工交互式向导**；Agent 应直接通过环境中的 `GEMINI_API_KEY` 或 MCP 配置调用，并使用 `--dry-run` 预演：
   ```bash

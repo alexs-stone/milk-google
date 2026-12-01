@@ -41,14 +41,14 @@ gcloud billing budgets create \
 
 | Spec / 规格 | Option A: Credit-Covered Tokyo `e2-medium` (Asia Low-Latency / 亚洲低延迟推荐) | Option B: US Always Free `e2-micro` (Zero-Credit Forever / 永久免费) |
 |---|---|---|
-| **Zone / Region** | `asia-northeast1-a` (Tokyo / 东京) | `us-west1-b` / `us-central1-a` / `us-east1-b` (ONLY these 3 US regions! / 仅限美西/美中/美东三区) |
-| **Machine Type** | `e2-medium` (**2 vCPU, 4 GB RAM**) | `e2-micro` (2 shared vCPU, 1 GB RAM) |
+| **Zone / Region** | `asia-northeast1-a` (Tokyo / 东京) | `us-west1-b` (Oregon, closest to Asia) / `us-central1-a` / `us-east1-b` (ONLY these 3 US regions! / 仅限美西俄勒冈/美中/美东三区) |
+| **Machine Type** | `e2-medium` (**2 vCPU, 4 GB RAM**) | `e2-micro` (**Intel Xeon 2 shared vCPU / 0.25 baseline core, 1 GB RAM** + add **2 GB `/swapfile`**) |
 | **OS Image** | Ubuntu 24.04 LTS (`ubuntu-2404-lts-amd64`) | Ubuntu 24.04 LTS (`ubuntu-2404-lts-amd64`) |
-| **Boot Disk** | **30 GB Standard persistent disk (`pd-standard`)** | **30 GB Standard persistent disk (`pd-standard`)** |
-| **Network Tier** | **Standard** (**200 GB/mo free egress** vs costly Premium / 标准层级含每月 200 GB 免费出站) | **Standard** (Always Free egress cap applies / 标准网络层) |
+| **Boot Disk** | **30 GB Standard persistent disk (`pd-standard`)** | **30 GB Standard persistent disk (`pd-standard` HDD)** — `pd-balanced`/SSD breaks free tier! |
+| **Network Tier** | **Standard** (**200 GB/mo free egress** vs costly Premium / 标准层级含每月 200 GB 免费出站) | **Standard** (**200 GB/mo standard egress**, excluding CN/AU direct; ephemeral IPv4 while running) |
 | **Ops Agent** | **OFF** (saves RAM & Monitoring/Logging ingest cost / 关闭以省内存和日志费) | **OFF** |
 | **Firewall** | Allow **HTTP (80)** + **HTTPS (443)** + SSH (22) | Allow **HTTP (80)** + **HTTPS (443)** + SSH (22) |
-| **Monthly Cost** | **~$32.94/mo** (cleanly covered by `$300` trial or `$100/mo` credits / 赠金全额覆盖) | **$0/mo** within Always Free limits / 免费额度内零费用 |
+| **Monthly Cost** | **~$32.94/mo** (cleanly covered by `$300` trial or `$100/mo` credits / 赠金全额覆盖) | **$0/mo forever** after `FreeTrialUpgrade` (even after `$300` trial expires / 升级正式号后永久 `$0/月`) |
 
 > **Cost Pitfalls to Avoid / 避坑提醒**:
 > - Leaving **Network Service Tier = Premium** bills high per-GB egress from byte 1; always select **Standard** (`--network-tier=STANDARD`) for **200 GB/mo free egress**. / 默认高级网络（Premium）无 200 GB 免费出站，务必改为 **Standard**。
