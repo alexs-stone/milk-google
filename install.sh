@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SKILL_NAME="google-ai-perks"
+SKILL_NAME="suck-google-dry"
+LEGACY_SKILL_NAME="google-ai-perks"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 DRY_RUN=0
@@ -12,7 +13,7 @@ usage() {
   cat <<'EOF'
 Usage: ./install.sh [OPTIONS]
 
-Install the google-ai-perks skill for Antigravity (agy), Claude Code, and OpenAI Codex CLI.
+Install the suck-google-dry (Suck Google Dry / 吸干谷歌) skill for Antigravity (agy), Claude Code, and OpenAI Codex CLI.
 
 Options:
   --target <all|agy|claude|codex>  Agent target(s) to install into (default: all)
@@ -106,6 +107,9 @@ install_to_dest() {
   fi
 
   mkdir -p "$parent"
+  if [ -L "$parent/$LEGACY_SKILL_NAME" ] || [ -e "$parent/$LEGACY_SKILL_NAME" ]; then
+    rm -rf "$parent/$LEGACY_SKILL_NAME"
+  fi
   if [ -L "$dest" ] || [ -e "$dest" ]; then
     rm -rf "$dest"
   fi
