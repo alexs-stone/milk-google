@@ -4,7 +4,16 @@
 >
 > **双语跨平台 Agent 技能**：适用于 **OpenAI Codex CLI**、**Claude Code** 与 **Google Antigravity (`agy`)**，一站式领取、保护与自动化 **Google AI Ultra / Pro 与 GCP 开发者全套权益**。
 
-Companion menu bar monitor / 配套 macOS 状态栏监控工具: **[Agy Bar (`ffreedomfree/agy-bar`)](https://github.com/ffreedomfree/agy-bar)**
+Companion menu bar monitor / 配套 macOS 状态栏监控工具: **[Agy Bar (`alexs-stone/agy-bar`)](https://github.com/alexs-stone/agy-bar)**
+
+---
+
+## 🧭 Two-Stage Ecosystem: Prelude → Monitor / 完整两步闭环：前奏领权益 → 状态栏盯盘
+
+| Stage / 阶段 | Project / 项目 | Role / 定位 | Best For / 适用人群 |
+|---|---|---|---|
+| **Stage 1 · Prelude 📍**<br>*(Current Repo / 当前前奏)* | **[google-ai-perks-skill](https://github.com/alexs-stone/google-ai-perks-skill)** | **AI-Guided Claiming & Setup**<br>前奏技能：手把手引导领取权益、设预算并开通免密 VPS | **Haven't claimed your `$300` / `$100` credits yet?** Install this skill into `agy` / `claude` / `codex` first.<br>**还没领 `$300 + $100` 赠金或没开 VPS？** 先装本技能让 AI 指导领齐！ |
+| **Stage 2 · Daily Monitor 👉**<br>*(Next Step / 领完必装)* | **[Agy Bar](https://github.com/alexs-stone/agy-bar)** | **macOS 14+ Menu Bar Tracker**<br>日常盯盘：菜单栏实时看余额、2026-11-16 范围与防空烧 | **Already claimed (or tracking multiple accounts)?** Watch balances, expiry countdowns, Colab `🔥GPU:N` alerts & unclaimed `$0` onboarding.<br>**已领完权益或多号切换？** 菜单栏一眼盯盘防空烧，加 `$0` 新号自动回跳本前奏！ |
 
 ---
 
@@ -34,7 +43,7 @@ Companion menu bar monitor / 配套 macOS 状态栏监控工具: **[Agy Bar (`ff
 ```bash
 # Install to all supported agent directories (~/.agents, ~/.codex, ~/.claude, ~/.gemini/config)
 # 一键安装到 Codex CLI、Claude Code 与 Antigravity 全部技能目录
-git clone https://github.com/ffreedomfree/google-ai-perks-skill.git /tmp/google-ai-perks-skill && /tmp/google-ai-perks-skill/install.sh && rm -rf /tmp/google-ai-perks-skill
+git clone https://github.com/alexs-stone/google-ai-perks-skill.git /tmp/google-ai-perks-skill && /tmp/google-ai-perks-skill/install.sh && rm -rf /tmp/google-ai-perks-skill
 ```
 
 Or target a single agent / 或按需单独安装某一个 Agent：
@@ -44,6 +53,16 @@ Or target a single agent / 或按需单独安装某一个 Agent：
 ./install.sh --target claude  # ~/.claude/skills/google-ai-perks
 ./install.sh --target agy     # ~/.gemini/config/skills/google-ai-perks + ~/.agents/skills/google-ai-perks
 ./install.sh --dry-run        # Preview without writing files / 仅预览不写入
+```
+
+### Quick-Start Prompt (Paste to Your Agent) / 安装后直接发给 Agent 的唤醒词
+
+```text
+# English:
+Use the google-ai-perks skill to guide me step-by-step through claiming my GCP $300 Free Trial, monthly $100/$40/$10 Gen AI & Cloud credits, Colab CU & Flow credits, and setting up a $50/mo pre-discount budget alert + passwordless SSH VPS.
+
+# 简体中文:
+请读取 google-ai-perks 技能，一步步检查并指导我领取 GCP $300 试用赠金、每月 $100/$40/$10 开发者赠金、Colab 算力与 Flow 积分，并配置 $50/月折前预算告警与免密 SSH VPS。
 ```
 
 ---
@@ -67,9 +86,9 @@ google-ai-perks-skill/
 
 ## Companion Tool: Agy Bar / 配套监控：Agy Bar
 
-Pair this skill with **[Agy Bar](https://github.com/ffreedomfree/agy-bar)** — a ~2.7 MB zero-dependency native macOS 14+ Menu Bar app that tracks your Antigravity quotas, multi-currency GCP `$300/$100` credits with `2026-11-16` `VPS ✅/❌` and `API ✅/❌` policy badges, Colab active GPU warnings, and Google Flow credit balances in real time.
+Pair this skill with **[Agy Bar](https://github.com/alexs-stone/agy-bar)** — a ~2.7 MB zero-dependency native macOS 14+ Menu Bar app that tracks your Antigravity quotas, multi-currency GCP `$300/$100` credits with `2026-11-16` `VPS ✅/❌` and `API ✅/❌` policy badges, Colab active GPU warnings, and Google Flow credit balances in real time. **Loop closure:** when a user adds a new `$0` account inside Agy Bar before claiming credits, Agy Bar automatically surfaces a 1-click onboarding card to copy this skill's install command or starter prompt.
 
-搭配 **[Agy Bar](https://github.com/ffreedomfree/agy-bar)**（约 2.7 MB 零依赖原生 macOS 菜单栏应用），实时监控 Antigravity 配额、多币种 GCP `$300/$100` 赠金与 `2026-11-16` 政策标签（`VPS ✅/❌`、`API ✅/❌`）、Colab 活跃 GPU 提醒以及 Google Flow 积分余额。
+搭配 **[Agy Bar](https://github.com/alexs-stone/agy-bar)**（约 2.7 MB 零依赖原生 macOS 菜单栏应用），实时监控 Antigravity 配额、多币种 GCP `$300/$100` 赠金与 `2026-11-16` 政策标签（`VPS ✅/❌`、`API ✅/❌`）、Colab 活跃 GPU 提醒以及 Google Flow 积分余额。**双向闭环**：在 Agy Bar 中添加还没领赠金的新账号（`$0`）时，应用内会直接弹出引导卡片，一键复制本 Skill 安装命令或唤醒词，带你完成领取后再切回 Agy Bar 盯盘。
 
 ---
 

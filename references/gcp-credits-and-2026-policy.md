@@ -44,7 +44,7 @@ Bilingual guide for claiming, stacking, and routing **GCP $300 Free Trial** and 
 
 ### Multi-Currency Trial Accounts / 多币种试用账号说明
 - **English**: Google converts the $300 USD Welcome Credit into your billing profile's local currency at signup — for example, a Euro billing profile commonly shows **`EUR €257.47`** (or equivalent in `GBP`, `JPY`, `HKD`, `NT$`). That converted figure is normal and tracks the same infra-only Welcome Credit.
-- **简体中文**：Google 会在开通试用时按结算档案币种折算 `$300` 等值额度（例如欧元区账号常见显示为 **`EUR €257.47`**，或等值 `GBP`、`JPY`、`HKD`、`NT$`），规则同样为仅限基础设施；可用 [Agy Bar](https://github.com/ffreedomfree/agy-bar) 自动跟踪多币种余额与可用天数。
+- **简体中文**：Google 会在开通试用时按结算档案币种折算 `$300` 等值额度（例如欧元区账号常见显示为 **`EUR €257.47`**，或等值 `GBP`、`JPY`、`HKD`、`NT$`），规则同样为仅限基础设施；可用 [Agy Bar](https://github.com/alexs-stone/agy-bar) 自动跟踪多币种余额与可用天数。
 
 ---
 
@@ -77,8 +77,8 @@ Bilingual guide for claiming, stacking, and routing **GCP $300 Free Trial** and 
 - **English**:
   1. **AI Studio Free Tier** (`https://aistudio.google.com/apikey`): Zero-cost rate-limited prototyping key with no Cloud Billing charges (review Google's Free Tier vs. Paid Tier data-logging terms before sending sensitive code).
   2. **Billing-Linked Paid Tier**: Link project `my-gcp-project` to the billing account holding **`$100/mo` Gen AI & Cloud Credits** (NOT a `$300`-only Free Trial account!) for higher RPM/TPM quotas, paid-tier privacy, and frontier models (`gemini-4-carbon`, `gemini-4-neon`).
-  3. **CLI & Monitoring Verification**: Inspect models offline with `gemini-api models` (`gemini-api` `v0.5.0`), preview calls with `gemini-api generate --dry-run ...`, and track multi-currency credits, `2026-11-16` `VPS ✅/❌` + `API ✅/❌` badges, and pre-discount runway in **[Agy Bar](https://github.com/ffreedomfree/agy-bar)**.
+  3. **CLI & Monitoring Verification**: Inspect models offline with `gemini-api models` (`gemini-api` `v0.5.0`), preview calls with `gemini-api generate --dry-run ...`, and track multi-currency credits, `2026-11-16` `VPS ✅/❌` + `API ✅/❌` badges, and pre-discount runway in **[Agy Bar](https://github.com/alexs-stone/agy-bar)**.
 - **简体中文**：
   1. **AI Studio 免费层**（`https://aistudio.google.com/apikey`）：零费用、带速率限制的原型开发 Key，不走 Cloud Billing；发送敏感数据前注意免费层与付费层的数据日志条款差异。
   2. **绑定结算的付费层**：仅将项目 `my-gcp-project` 关联到拥有 **`$100/月` Gen AI & Cloud 赠金** 的结算账号（切勿只绑 `$300` 试用赠金），即可使用更高配额与旗舰模型（`gemini-4-carbon`、`gemini-4-neon`）。
-  3. **CLI 与监控验证**：使用 `gemini-api models`（`v0.5.0`）离线查看模型列表、用 `--dry-run` 预演调用，并通过 **[Agy Bar](https://github.com/ffreedomfree/agy-bar)** 实时查看多币种赠金、`2026-11-16` `VPS ✅/❌` 与 `API ✅/❌` 权限标识及折前可用天数。
+  3. **CLI 与监控验证**：使用 `gemini-api models`（`v0.5.0`）离线查看模型列表、用 `--dry-run` 预演调用，并通过 **[Agy Bar](https://github.com/alexs-stone/agy-bar)** 实时查看多币种赠金、`2026-11-16` `VPS ✅/❌` 与 `API ✅/❌` 权限标识及折前可用天数。

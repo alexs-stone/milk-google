@@ -112,8 +112,9 @@ Antigravity 内置 `browser` 子代理处于沙箱中，无法直接读取任意
   uv tool install --with "mcp>=1.0.0,<2.0.0" pal-mcp-server
   ```
 
-### C. Agy Bar (`https://github.com/ffreedomfree/agy-bar`) / 配套 macOS 菜单栏监控
-- Native macOS 14+ Menu Bar app (~2.7 MB, zero third-party deps) monitoring: / 原生 macOS 菜单栏看板实时监测：
+### C. Agy Bar (`https://github.com/alexs-stone/agy-bar`) / 配套 macOS 菜单栏监控
+- Native macOS 14+ Menu Bar app (~2.7 MB, zero third-party deps) acting as the **Step 2 Daily Monitor** after you claim perks with this Step 1 prelude skill: / 领完权益后的 **第二步日常盯盘工具**（约 2.7 MB 零依赖原生 macOS 菜单栏应用）：
+  - Closed-loop onboarding: if you add a brand-new or `$0` unclaimed account in Agy Bar, it automatically surfaces a 1-click callout to copy this skill's install command or starter prompt back to Step 1. / 双向闭环：在 Agy Bar 中添加未领赠金的 `$0` 账号时，会自动弹出引导卡片一键复制本 Skill 安装命令或唤醒词带你完成领取。
   - Antigravity live weekly quotas (`agy -p "/usage" --output-format json`)
   - Multi-currency GCP `$300` / `$100` credits (`$`, `€`, `£`, `¥`, `HK$`, `NT$`) with `2026-11-16` **`VPS ✅/❌` and `API ✅/❌`** policy badges & pre-discount runway
   - Colab CU balance + active GPU anti-idle warnings (`colab whoami && colab usage`)

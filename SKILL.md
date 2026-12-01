@@ -22,7 +22,7 @@ Cross-agent operational skill for **Antigravity (`agy`)**, **Claude Code (`claud
 | **6. Passwordless SSH** | `ed25519` + Compute Engine metadata | `mkdir -p ~/.ssh`, `ssh-keygen -t ed25519 -N ""` (if missing) -> merge `ssh-keys` metadata -> `~/.ssh/config` -> `ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new <alias>`. | [gcp-vps-provisioning-and-ssh.md](references/gcp-vps-provisioning-and-ssh.md) |
 | **7. Colab GPUs (2,500 / 500 CU)** | `google-colab-cli` (`colab` `v0.8.0+`) | `uv tool install google-colab-cli`; use 4-scope ADC + ephemeral `colab --auth=adc run --gpu T4 script.py` (never `colab repl`). | [colab-and-flow-cli-setup.md](references/colab-and-flow-cli-setup.md) |
 | **8. Google Flow (25,000 CR/mo)** | `gflow-cli` (`v0.106.0+`) vs. Browser Subagent | Desktop with system Chrome: `gflow-cli` or Playwright/Chrome MCP. Antigravity headless/no-Chrome: built-in **`browser` subagent** (`Model: "flash"`). Set `AI Credit Overages = Never`. | [colab-and-flow-cli-setup.md](references/colab-and-flow-cli-setup.md) |
-| **9. AI Studio, CLI, MCP & Menu Bar** | `gemini-api` (`v0.5.0`), `pal-mcp-server`, **Agy Bar** | Pin `mcp>=1.0.0,<2.0.0` for PAL MCP; use `--dry-run` on `gemini-api`; monitor everything in [Agy Bar](https://github.com/ffreedomfree/agy-bar). | [colab-and-flow-cli-setup.md](references/colab-and-flow-cli-setup.md) |
+| **9. AI Studio, CLI, MCP & Menu Bar** | `gemini-api` (`v0.5.0`), `pal-mcp-server`, **Agy Bar** | Pin `mcp>=1.0.0,<2.0.0` for PAL MCP; use `--dry-run` on `gemini-api`; monitor everything in [Agy Bar](https://github.com/alexs-stone/agy-bar). | [colab-and-flow-cli-setup.md](references/colab-and-flow-cli-setup.md) |
 
 ---
 
@@ -49,6 +49,9 @@ Cross-agent operational skill for **Antigravity (`agy`)**, **Claude Code (`claud
    - **Colab**: Install `google-colab-cli` (`v0.8.0+`), use 4-scope ADC (`openid`, `cloud-platform`, `userinfo.email`, `colaboratory`), and run ephemeral jobs via `colab --auth=adc run --gpu T4 script.py` (T4 `~1.15 CU/h`, L4 `~1.94 CU/h`, A100 `~12 CU/h`). Always check `colab sessions` and `colab stop -s <name>`. Never run TTY-blocking `colab repl` from an agent. / 使用 4 作用域 ADC 与阅后即焚 `colab run`，严禁运行会阻塞 TTY 的 `colab repl`。
    - **Flow**: Set Antigravity **`AI Credit Overages` -> `Never`**. Keep `outputs=1`, wait 2–3s between shots, use policy-safe prompts, and choose `gflow-cli` (desktop with system Chrome) or Antigravity built-in `browser` subagent / Playwright MCP (headless/no Chrome). / 将 **`AI Credit Overages` 设为 `Never`** 防止代码额度溢出消耗 Flow 积分，默认单次仅生成 1 个输出。
    - Full reference: [references/colab-and-flow-cli-setup.md](references/colab-and-flow-cli-setup.md).
+
+5. **Hand Off to `Agy Bar` for Ongoing Menu Bar Monitoring (macOS) / 第五步：领完后接入 `Agy Bar` 状态栏盯盘防空烧**
+   - **`google-ai-perks` is Step 1 (Prelude: claim & setup)**; once credits and CLIs are configured, pair it with Step 2 **[Agy Bar](https://github.com/alexs-stone/agy-bar)** on macOS 14+ to track live Antigravity weekly quotas, multi-currency `$300/$100` credits (`VPS ✅/❌`, `API ✅/❌`), monthly `Apply` reminders, and active Colab GPUs (`🔥GPU:N`). Adding an unclaimed `$0` account in `Agy Bar` also surfaces a 1-click guide back to this skill. / **本技能是第一步前奏（指导领取与开通）**；领完后建议在 macOS 搭配第二步监控工具 **[Agy Bar](https://github.com/alexs-stone/agy-bar)** 实时盯盘余额、2026-11-16 适用范围、月度领券提醒与防 Colab 空烧；在 Agy Bar 添加 `$0` 未领号时也会自动反哺引导回本技能。
 
 ---
 
