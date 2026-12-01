@@ -1,9 +1,9 @@
 ---
-name: suck-google-dry
-description: Suck Google Dry (吸干谷歌) — Bilingual (EN/ZH) cross-agent skill for claiming and maxing out Google AI Ultra/Pro and GCP developer perks across Antigravity (agy), Claude Code, and OpenAI Codex CLI. Covers GCP $300 Free Trial (Nov 16, 2026 infra-only rule & multi-currency), $100/$40/$10 monthly stackable Gen AI & Cloud credits, $50/mo pre-discount budget alerts, Tokyo e2-medium / US Always Free e2-micro VPS + passwordless SSH, Google Colab CLI (2,500/500 CU, 4-scope ADC, ephemeral colab run), Google Flow (25,000 CR/mo, gflow-cli vs built-in browser subagent), AI Studio, gemini-api CLI, PAL MCP, and Agy Bar. Trigger when user asks about Suck Google Dry, 吸干谷歌, 薅谷歌羊毛, Google AI Ultra/Pro credits, GCP $300/$100 credits, 领取谷歌赠金, 白嫖/配置 GCP VPS, Colab GPU CLI, Google Flow/Veo credits, or avoiding Nov 16 2026 billing traps.
+name: milk-google
+description: Milk Google (薅干谷歌) — Bilingual (EN/ZH) cross-agent skill for claiming and maxing out Google AI Ultra/Pro and GCP developer perks across Antigravity (agy), Claude Code, and OpenAI Codex CLI. Covers GCP $300 Free Trial (Nov 16, 2026 infra-only rule & multi-currency), $100/$40/$10 monthly stackable Gen AI & Cloud credits, $50/mo pre-discount budget alerts, Tokyo e2-medium / US Always Free e2-micro VPS + passwordless SSH, Google Colab CLI (2,500/500 CU, 4-scope ADC, ephemeral colab run), Google Flow (25,000 CR/mo, gflow-cli vs built-in browser subagent), AI Studio, gemini-api CLI, PAL MCP, and Agy Bar. Trigger when user asks about Milk Google, 薅干谷歌, 挤干谷歌, 薅谷歌羊毛, Google AI Ultra/Pro credits, GCP $300/$100 credits, 领取谷歌赠金, 白嫖/配置 GCP VPS, Colab GPU CLI, Google Flow/Veo credits, or avoiding Nov 16 2026 billing traps.
 ---
 
-# Suck Google Dry · 吸干谷歌 — Google AI Perks & Cloud Automation
+# Milk Google · 薅干谷歌 — Google AI Perks & Cloud Automation
 
 Cross-agent operational skill for **Antigravity (`agy`)**, **Claude Code (`claude`)**, and **OpenAI Codex CLI (`codex`)**.
 适用于 **Antigravity (`agy`)**、**Claude Code (`claude`)** 与 **OpenAI Codex CLI (`codex`)** 的双语跨平台技能。
@@ -51,7 +51,7 @@ Cross-agent operational skill for **Antigravity (`agy`)**, **Claude Code (`claud
    - Full reference: [references/colab-and-flow-cli-setup.md](references/colab-and-flow-cli-setup.md).
 
 5. **Hand Off to `Agy Bar` for Ongoing Menu Bar Monitoring (macOS) / 第五步：领完后接入 `Agy Bar` 状态栏盯盘防空烧**
-   - **`suck-google-dry` (`Suck Google Dry · 吸干谷歌`) is Step 1 (Prelude: claim & setup)**; once credits and CLIs are configured, pair it with Step 2 **[Agy Bar](https://github.com/alexs-stone/agy-bar)** on macOS 14+ to track live Antigravity weekly quotas, multi-currency `$300/$100` credits (`VPS ✅/❌`, `API ✅/❌`), monthly `Apply` reminders, and active Colab GPUs (`🔥GPU:N`). Adding an unclaimed `$0` account in `Agy Bar` also surfaces a 1-click guide back to this skill. / **「吸干谷歌 (`suck-google-dry`)」是第一步前奏（指导领取与开通）**；领完后建议在 macOS 搭配第二步监控工具 **[Agy Bar](https://github.com/alexs-stone/agy-bar)** 实时盯盘余额、2026-11-16 适用范围、月度领券提醒与防 Colab 空烧；在 Agy Bar 添加 `$0` 未领号时也会自动反哺引导回本技能。
+   - **`milk-google` (`Milk Google · 薅干谷歌`) is Step 1 (Prelude: claim & setup)**; once credits and CLIs are configured, pair it with Step 2 **[Agy Bar](https://github.com/alexs-stone/agy-bar)** on macOS 14+ to track live Antigravity weekly quotas, multi-currency `$300/$100` credits (`VPS ✅/❌`, `API ✅/❌`), monthly `Apply` reminders, and active Colab GPUs (`🔥GPU:N`). Adding an unclaimed `$0` account in `Agy Bar` also surfaces a 1-click guide back to this skill. / **「薅干谷歌 (`milk-google`)」是第一步前奏（指导领取与开通）**；领完后建议在 macOS 搭配第二步监控工具 **[Agy Bar](https://github.com/alexs-stone/agy-bar)** 实时盯盘余额、2026-11-16 适用范围、月度领券提醒与防 Colab 空烧；在 Agy Bar 添加 `$0` 未领号时也会自动反哺引导回本技能。
 
 ---
 

@@ -1,19 +1,19 @@
-# Suck Google Dry · 吸干谷歌
+# Milk Google · 薅干谷歌
 
-> **Suck Google Dry (`suck-google-dry`)** — Bilingual (EN + 简体中文) Cross-Agent Skill for **OpenAI Codex CLI**, **Claude Code**, and **Google Antigravity (`agy`)** to claim, stack, and safely max out every **Google AI Ultra / Pro & GCP Developer Perk** without surprise bills.
+> **Milk Google (`milk-google`)** — Bilingual (EN + 简体中文) Cross-Agent Skill for **OpenAI Codex CLI**, **Claude Code**, and **Google Antigravity (`agy`)** to claim, stack, and safely max out every **Google AI Ultra / Pro & GCP Developer Perk** without surprise bills.
 >
-> **吸干谷歌（`suck-google-dry`）**——双语跨平台 Agent 技能，支持 **OpenAI Codex CLI**、**Claude Code** 与 **Google Antigravity (`agy`)**。手把手带你把 **Google AI Ultra / Pro 与 GCP 开发者全套权益**一滴不剩领满用透，同时配齐防反撸折前预算护栏。
+> **薅干谷歌（`milk-google`）**——双语跨平台 Agent 技能，支持 **OpenAI Codex CLI**、**Claude Code** 与 **Google Antigravity (`agy`)**。手把手带你把 **Google AI Ultra / Pro 与 GCP 开发者全套权益**一滴不剩领满用透，同时配齐防反撸折前预算护栏。
 
 Companion menu bar monitor / 配套 macOS 状态栏监控工具: **[Agy Bar (`alexs-stone/agy-bar`)](https://github.com/alexs-stone/agy-bar)**
 
 ---
 
-## 🧭 Two-Stage Ecosystem: Prelude → Monitor / 完整两步闭环：前奏吸干 → 状态栏盯盘
+## 🧭 Two-Stage Ecosystem: Prelude → Monitor / 完整两步闭环：前奏薅干 → 状态栏盯盘
 
 | Stage / 阶段 | Project / 项目 | Role / 定位 | Best For / 适用人群 |
 |---|---|---|---|
-| **Stage 1 · Prelude 📍**<br>*(Current Repo / 当前前奏)* | **[Suck Google Dry · 吸干谷歌](https://github.com/alexs-stone/suck-google-dry)** | **AI-Guided Claiming & Setup**<br>前奏技能：手把手把权益领满、设预算并开通免密 VPS | **Haven't claimed your `$300` / `$100` credits yet?** Install this skill into `agy` / `claude` / `codex` first.<br>**还没领 `$300 + $100` 赠金或没开 VPS？** 先装「吸干谷歌」让 AI 带你领齐用透！ |
-| **Stage 2 · Daily Monitor 👉**<br>*(Next Step / 领完必装)* | **[Agy Bar](https://github.com/alexs-stone/agy-bar)** | **macOS 14+ Menu Bar Tracker**<br>日常盯盘：菜单栏实时看余额、2026-11-16 范围与防空烧 | **Already claimed (or tracking multiple accounts)?** Watch balances, expiry countdowns, Colab `🔥GPU:N` alerts & unclaimed `$0` onboarding.<br>**已领完权益或多号切换？** 菜单栏一眼盯盘防空烧，加 `$0` 新号自动回跳「吸干谷歌」！ |
+| **Stage 1 · Prelude 📍**<br>*(Current Repo / 当前前奏)* | **[Milk Google · 薅干谷歌](https://github.com/alexs-stone/milk-google)** | **AI-Guided Claiming & Setup**<br>前奏技能：手把手把权益领满、设预算并开通免密 VPS | **Haven't claimed your `$300` / `$100` credits yet?** Install this skill into `agy` / `claude` / `codex` first.<br>**还没领 `$300 + $100` 赠金或没开 VPS？** 先装「薅干谷歌」让 AI 带你领齐用透！ |
+| **Stage 2 · Daily Monitor 👉**<br>*(Next Step / 领完必装)* | **[Agy Bar](https://github.com/alexs-stone/agy-bar)** | **macOS 14+ Menu Bar Tracker**<br>日常盯盘：菜单栏实时看余额、2026-11-16 范围与防空烧 | **Already claimed (or tracking multiple accounts)?** Watch balances, expiry countdowns, Colab `🔥GPU:N` alerts & unclaimed `$0` onboarding.<br>**已领完权益或多号切换？** 菜单栏一眼盯盘防空烧，加 `$0` 新号自动回跳「薅干谷歌」！ |
 
 ---
 
@@ -43,15 +43,15 @@ Companion menu bar monitor / 配套 macOS 状态栏监控工具: **[Agy Bar (`al
 ```bash
 # Install to all supported agent directories (~/.agents, ~/.codex, ~/.claude, ~/.gemini/config)
 # 一键安装到 Codex CLI、Claude Code 与 Antigravity 全部技能目录
-git clone https://github.com/alexs-stone/suck-google-dry.git /tmp/suck-google-dry && /tmp/suck-google-dry/install.sh && rm -rf /tmp/suck-google-dry
+git clone https://github.com/alexs-stone/milk-google.git /tmp/milk-google && /tmp/milk-google/install.sh && rm -rf /tmp/milk-google
 ```
 
 Or target a single agent / 或按需单独安装某一个 Agent：
 
 ```bash
-./install.sh --target codex   # ~/.agents/skills/suck-google-dry + ~/.codex/skills/suck-google-dry
-./install.sh --target claude  # ~/.claude/skills/suck-google-dry
-./install.sh --target agy     # ~/.gemini/config/skills/suck-google-dry + ~/.agents/skills/suck-google-dry
+./install.sh --target codex   # ~/.agents/skills/milk-google + ~/.codex/skills/milk-google
+./install.sh --target claude  # ~/.claude/skills/milk-google
+./install.sh --target agy     # ~/.gemini/config/skills/milk-google + ~/.agents/skills/milk-google
 ./install.sh --dry-run        # Preview without writing files / 仅预览不写入
 ```
 
@@ -59,10 +59,10 @@ Or target a single agent / 或按需单独安装某一个 Agent：
 
 ```text
 # English:
-Use the suck-google-dry skill to guide me step-by-step through claiming my GCP $300 Free Trial, monthly $100/$40/$10 Gen AI & Cloud credits, Colab CU & Flow credits, and setting up a $50/mo pre-discount budget alert + passwordless SSH VPS.
+Use the milk-google skill to guide me step-by-step through claiming my GCP $300 Free Trial, monthly $100/$40/$10 Gen AI & Cloud credits, Colab CU & Flow credits, and setting up a $50/mo pre-discount budget alert + passwordless SSH VPS.
 
 # 简体中文:
-请使用 suck-google-dry（吸干谷歌）技能，一步步检查并指导我领取 GCP $300 试用赠金、每月 $100/$40/$10 开发者赠金、Colab 算力与 Flow 积分，并配置 $50/月折前预算告警与免密 SSH VPS。
+请使用 milk-google（薅干谷歌）技能，一步步检查并指导我领取 GCP $300 试用赠金、每月 $100/$40/$10 开发者赠金、Colab 算力与 Flow 积分，并配置 $50/月折前预算告警与免密 SSH VPS。
 ```
 
 ---
@@ -70,7 +70,7 @@ Use the suck-google-dry skill to guide me step-by-step through claiming my GCP $
 ## Repository Layout / 目录结构
 
 ```text
-suck-google-dry/
+milk-google/
 ├── SKILL.md                                  # Cross-agent skill entry point (<450 lines)
 ├── README.md                                 # Bilingual overview & 1-line install
 ├── install.sh                                # Multi-agent installer (--dry-run / --target / --symlink)

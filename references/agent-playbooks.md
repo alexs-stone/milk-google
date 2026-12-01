@@ -8,8 +8,8 @@ How **Google Antigravity (`agy`)**, **Claude Code (`claude`)**, and **OpenAI Cod
 ## 1. Google Antigravity (`agy`) Playbook / Antigravity 执行手册
 
 ### Install Paths / 安装路径
-- `~/.gemini/config/skills/suck-google-dry/SKILL.md`
-- `~/.agents/skills/suck-google-dry/SKILL.md`
+- `~/.gemini/config/skills/milk-google/SKILL.md`
+- `~/.agents/skills/milk-google/SKILL.md`
 
 ### 1× Quota Guardrail (CRITICAL) / 1× 配额保护红线
 - **English**: **NEVER** create, register, or invoke custom agents (`~/.gemini/config/agents/*`, `.agents/agents/*`, plugin custom agents, or `--agent <custom>`), which incur **4× quota burn**. Delegate only to the default agent or built-in subagents (`research`, `browser`, `self`, `image-generator`, `/swarm` default workers).
@@ -37,7 +37,7 @@ How **Google Antigravity (`agy`)**, **Claude Code (`claude`)**, and **OpenAI Cod
 ## 2. Claude Code (`claude`) Playbook / Claude Code 执行手册
 
 ### Install Path / 安装路径
-- `~/.claude/skills/suck-google-dry/SKILL.md` (with `references/` alongside it; installed cleanly by `./install.sh --target claude`).
+- `~/.claude/skills/milk-google/SKILL.md` (with `references/` alongside it; installed cleanly by `./install.sh --target claude`).
 
 ### Native Execution Model / 原生执行方式
 - **English**:
@@ -60,8 +60,8 @@ How **Google Antigravity (`agy`)**, **Claude Code (`claude`)**, and **OpenAI Cod
 ## 3. OpenAI Codex CLI (`codex`) Playbook / Codex CLI 执行手册
 
 ### Install Paths / 安装路径
-- Primary cross-agent path: `~/.agents/skills/suck-google-dry/SKILL.md`
-- Codex skills path: `~/.codex/skills/suck-google-dry/SKILL.md` (`./install.sh` installs to both `~/.agents/skills/` and `~/.codex/skills/` cleanly).
+- Primary cross-agent path: `~/.agents/skills/milk-google/SKILL.md`
+- Codex skills path: `~/.codex/skills/milk-google/SKILL.md` (`./install.sh` installs to both `~/.agents/skills/` and `~/.codex/skills/` cleanly).
 
 ### Sandbox & Approval Awareness / 沙箱与审批边界（极其重要）
 Codex CLI runs commands inside a sandboxed environment by default (network disabled, restricted filesystem writes, restricted keychain/browser access). **Flag these upfront before running**:
